@@ -1,0 +1,17 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start RD-03D Zone Configurator
+# ==============================================================================
+
+export CONFIG_DIR="/data"
+export PORT=8099
+
+if bashio::config.has_value 'device_ip'; then
+  export DEVICE_IP="$(bashio::config 'device_ip')"
+  bashio::log.info "Device IP: ${DEVICE_IP}"
+fi
+
+bashio::log.info "Starting RD-03D Zone Configurator on port ${PORT}..."
+
+cd /app/backend
+exec node server.js
